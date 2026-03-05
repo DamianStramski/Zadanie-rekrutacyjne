@@ -14,6 +14,7 @@ namespace Project.Core
         public event Action<Vector2> MoveEvent = delegate { };
         public event Action<Vector2> LookEvent = delegate { };
         public event Action InteractEvent = delegate { };
+        public event Action JumpEvent = delegate { };
 
         private void OnEnable()
         {
@@ -47,6 +48,10 @@ namespace Project.Core
             {
                 InteractEvent.Invoke();
             }
+        }
+        public void OnJump(InputAction.CallbackContext context)
+        {
+            if (context.performed) JumpEvent.Invoke();
         }
     }
 }
