@@ -12,6 +12,7 @@ namespace Project.Core
 
         // Eventy, do których będą podpinać się inne skrypty (np. gracz)
         public event Action<Vector2> MoveEvent = delegate { };
+        public event Action<Vector2> LookEvent = delegate { };
         public event Action InteractEvent = delegate { };
 
         private void OnEnable()
@@ -33,6 +34,11 @@ namespace Project.Core
         {
             MoveEvent.Invoke(context.ReadValue<Vector2>());
         }
+        
+        public void OnLook(InputAction.CallbackContext context)
+        {
+            LookEvent.Invoke(context.ReadValue<Vector2>());
+        } 
 
         public void OnInteract(InputAction.CallbackContext context)
         {
