@@ -73,11 +73,13 @@ namespace Project.Gameplay
         }
 
         private void HandleLook()
-        {
+        {   
+            if (_cameraTransform == null) return;
+
             transform.Rotate(Vector3.up * _lookInput.x * _lookSensitivity);
             _cameraPitch -= _lookInput.y * _lookSensitivity;
-            _cameraPitch = Mathf.Clamp(_cameraPitch, -85f, 85f);
-            _cameraTransform.localRotation = Quaternion.Euler(_cameraPitch, 0, 0);
+            _cameraPitch = Mathf.Clamp(_cameraPitch, -89f, 89f);
+            _cameraTransform.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
         }
 
         private void HandleMovement()
