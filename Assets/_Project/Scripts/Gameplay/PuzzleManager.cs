@@ -8,24 +8,32 @@ namespace Project.Gameplay
         public static PuzzleManager Instance { get; private set; }
 
         [Header("Puzzle Components")]
-        [SerializeField] private Candlestick[] _clueCandles; // Lista 4 świeczników
+        [SerializeField] private Candlestick[] _clueCandles;
         [SerializeField] private SwordTurn _sword;
         [SerializeField] private FirstDoor _door;
 
         private void Awake() => Instance = this;
 
-        public void CheckPuzzle(int swordStep)
+        public bool AreCandlesReady()
         {
-            // 1. Liczymy ile świec jest obecnie zapalonych
-            int litCount = 0;
+            int totalLitCandles = 0;
             foreach (var candle in _clueCandles)
             {
-                if (candle.IsLit) litCount++;
+                if (candle != null)
+                {
+                    // Sumujemy realną liczbę płomieni (np. 4 + 4 + 3 = 11)
+                    totalLitCandles += candle.CurrentLitAmount;
+                }
             }
+            
+            Debug.Log($"[PuzzleManager] Razem zapalonych płomieni: {totalLitCandles}/11");
+            return totalLitCandles == 11; 
+        }
 
-            // 2. Logika: jeśli np. 2 świece są zapalone, miecz musi być w kroku 2 (180°)
-            // Dodajemy litCount > 0, żeby zagadka nie rozwiązała się sama przy 0 świecach i 0 obrotach
-            if (swordStep == litCount && litCount > 0)
+        public void CheckPuzzle(int clickCount)
+        {
+            // Warunek: zagadka rozwiązana po 11 kliknięciach miecza, gdy płonie 11 świec
+            if (clickCount == 11 && AreCandlesReady())
             {
                 Solve();
             }
@@ -34,9 +42,7 @@ namespace Project.Gameplay
         private void Solve()
         {
             _sword.Lock();
-            _door.Open(); // Wywołanie otwarcia przejścia
-            
-            // Wyświetlenie komunikatu przez RiddleManager
+            _door.Open();
             RiddleManager.Instance.DisplayRiddle("Miecz wskazał drogę... Tajemnica pentagramu czeka.");
         }
     }

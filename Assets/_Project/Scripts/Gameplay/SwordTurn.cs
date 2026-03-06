@@ -1,38 +1,43 @@
 using UnityEngine;
-using DG.Tweening; 
+using DG.Tweening;
 using Project.Core;
+using Project.UI;
 
 namespace Project.Gameplay
 {
     public class SwordTurn : MonoBehaviour, IInteractable
     {
         [Header("Settings")]
-        [SerializeField] private Transform _swordModel; // Przeciągnij tu model miecza
-        [SerializeField] private float _rotationDuration = 0.5f;
+        [SerializeField] private Transform _swordModel;
+        [SerializeField] private float _rotationDuration = 0.4f;
 
-        private int _currentStep = 0; // 0 = 0°, 1 = 90°, 2 = 180°, 3 = 270°
-        private bool _canRotate = true;
+        private bool _isLocked = false;
+        private int _clickCount = 0;
 
         public void Interact()
         {
-            if (!_canRotate) return;
+            if (_isLocked) return;
 
-            // Zwiększamy krok (po 3 wraca do 0)
-            _currentStep = (_currentStep + 1) % 4;
-            float targetY = _currentStep * 90f;
+            // Blokada: Miecz ruszy się tylko, gdy wszystkie 11 świec płonie
+            if (!PuzzleManager.Instance.AreCandlesReady())
+            {
+                RiddleManager.Instance.DisplayRiddle("Miecz ani drgnie... Wszystkie 11 płomieni musi rozproszyć mrok.");
+                return;
+            }
 
-            // Animacja DOTween z efektem "odbicia" na końcu
-            _swordModel.DOLocalRotate(new Vector3(0, targetY, 0), _rotationDuration)
-                       .SetEase(Ease.OutBack)
+            _clickCount++;
+
+            // Obrót w lewo o 53 stopnie (ujemna wartość w osi Y oznacza obrót w lewo)
+            // Używamy LocalAxisAdd, aby obracać "o" 53 stopnie od obecnej pozycji
+            _swordModel.DOLocalRotate(new Vector3(0, -53f, 0), _rotationDuration, RotateMode.LocalAxisAdd)
+                       .SetEase(Ease.OutQuad)
                        .OnComplete(() => {
-                           // Dopiero po skończonej animacji sprawdzamy zagadkę
-                           PuzzleManager.Instance.CheckPuzzle(_currentStep);
+                           PuzzleManager.Instance.CheckPuzzle(_clickCount);
                        });
-            
-             Debug.Log($"[SwordTurn] Miecz obrócony do kroku: {_currentStep} ({targetY} stopni)");
-             
+
+            Debug.Log($"[SwordTurn] Kliknięcie nr: {_clickCount}. Obrót o 53 stopnie w lewo.");
         }
 
-        public void Lock() => _canRotate = false;
+        public void Lock() => _isLocked = true;
     }
 }

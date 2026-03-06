@@ -5,15 +5,25 @@ namespace Project.Gameplay
 {
     public class Candlestick : MonoBehaviour, IInteractable
     {
-        [Header("Visuals")]
-        [SerializeField] private GameObject[] _flameEffects; // Tablica dla 4 płomieni
-        [SerializeField] private Light[] _lightSources;      // Tablica dla świateł
+        [Header("Ustawienia")]
+        [Tooltip("Ile 'realnych' świec reprezentuje ten obiekt")]
+        [SerializeField] private int _candleCount = 4;
+        
+        [Tooltip("Zaznacz/Odznacz tutaj, aby ustawić stan początkowy świecy")]
+        [SerializeField] private bool _isLit = false;
 
-        private bool _isLit = false;
+        [Header("Efekty Wizualne")]
+        [SerializeField] private GameObject[] _flameEffects; 
+        [SerializeField] private Light[] _lightSources;
+
         public bool IsLit => _isLit;
+        
+        // Zwraca liczbę płomieni dla managera (0 jeśli zgaszone)
+        public int CurrentLitAmount => _isLit ? _candleCount : 0; 
 
         private void Awake()
         {
+            // Synchronizujemy wizualia ze stanem bool na starcie
             UpdateVisuals();
         }
 
@@ -22,18 +32,16 @@ namespace Project.Gameplay
             _isLit = !_isLit;
             UpdateVisuals();
             
-            Debug.Log($"[Candlestick] Grupa świec jest teraz: {(_isLit ? "Zapalona" : "Zgaszona")}");
+            Debug.Log($"[Candlestick] {gameObject.name} (Wartość: {_candleCount}) jest teraz: {(_isLit ? "Zapalona" : "Zgaszona")}");
         }
 
         private void UpdateVisuals()
         {
-            // Pętla przechodząca przez wszystkie płomienie
             foreach (var flame in _flameEffects)
             {
                 if (flame != null) flame.SetActive(_isLit);
             }
 
-            // Pętla przechodząca przez wszystkie światła
             foreach (var light in _lightSources)
             {
                 if (light != null) light.enabled = _isLit;

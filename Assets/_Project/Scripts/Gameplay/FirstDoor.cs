@@ -1,17 +1,11 @@
 using UnityEngine;
-using DG.Tweening; 
 
 namespace Project.Gameplay
 {
     public class FirstDoor : MonoBehaviour
     {
-        [Header("Ustawienia Ruchu")]
-        [SerializeField] private Vector3 _moveOffset = new Vector3(0, 3.5f, 0); // Przesunięcie o 3.5m w górę
-        [SerializeField] private float _openDuration = 2.5f;
-        [SerializeField] private Ease _easeType = Ease.InOutQuad;
-
-        [Header("Opcjonalne")]
-        [SerializeField] private GameObject _blockingWall; 
+        [Header("Elementy do usunięcia")]
+        [SerializeField] private GameObject _wallBehind; // Przeciągnij tutaj ścianę, która ma zniknąć razem z drzwiami
 
         private bool _isOpen = false;
 
@@ -20,14 +14,16 @@ namespace Project.Gameplay
             if (_isOpen) return;
             _isOpen = true;
 
-            // Wyłączamy ścianę, jeśli została przypisana
-            if (_blockingWall != null) _blockingWall.SetActive(false);
+            // Dezaktywujemy obiekt, na którym jest ten skrypt (czyli drzwi)
+            gameObject.SetActive(false);
 
-            // Animacja otwierania
-            transform.DOMove(transform.position + _moveOffset, _openDuration)
-                     .SetEase(_easeType);
-            
-            Debug.Log($"[FirstDoor] Drzwi {gameObject.name} zostały otwarte!");
+            // Dezaktywujemy ścianę za drzwiami, jeśli została przypisana
+            if (_wallBehind != null)
+            {
+                _wallBehind.SetActive(false);
+            }
+
+            Debug.Log("[FirstDoor] Drzwi i ściana zniknęły.");
         }
     }
 }
