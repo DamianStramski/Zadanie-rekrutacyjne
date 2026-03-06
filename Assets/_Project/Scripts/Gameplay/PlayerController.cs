@@ -11,7 +11,8 @@ namespace Project.Gameplay
         [SerializeField] private Transform _cameraTransform;
 
         [Header("Movement Settings")]
-        [SerializeField] private float _moveSpeed = 4f;
+        [SerializeField] private float _walkSpeed = 4f;
+        [SerializeField] private float _sprintSpeed = 7f;
         [SerializeField] private float _lookSensitivity = 0.15f;
         
         [Header("Physics Settings")]
@@ -24,9 +25,11 @@ namespace Project.Gameplay
         private Vector3 _velocity; // Przechowuje pęd pionowy (grawitacja/skok)
         private float _cameraPitch = 0f;
         private bool _isGrounded;
+        private float _currentSpeed;
 
         private void Awake()
         {
+            _currentSpeed = _walkSpeed;
             _controller = GetComponent<CharacterController>();
             Cursor.lockState = CursorLockMode.Locked;
         }
@@ -34,6 +37,7 @@ namespace Project.Gameplay
         private void OnEnable()
         {
             _inputReader.MoveEvent += HandleMoveInput;
+            _inputReader.SprintEvent += HandleSprint;
             _inputReader.LookEvent += HandleLookInput;
             _inputReader.JumpEvent += HandleJump; // Subskrypcja skoku
         }
@@ -41,6 +45,7 @@ namespace Project.Gameplay
         private void OnDisable()
         {
             _inputReader.MoveEvent -= HandleMoveInput;
+            _inputReader.SprintEvent -= HandleSprint;
             _inputReader.LookEvent -= HandleLookInput;
             _inputReader.JumpEvent -= HandleJump; // Odsubskrybowanie
         }
@@ -55,6 +60,10 @@ namespace Project.Gameplay
                 // Wzór na siłę skoku: sqrt(h * -2 * g)
                 _velocity.y = Mathf.Sqrt(_jumpHeight * -2f * _gravity);
             }
+        }
+        private void HandleSprint(bool isSprinting)
+        {
+            _currentSpeed = isSprinting ? _sprintSpeed : _walkSpeed;
         }
 
         private void Update()
@@ -85,7 +94,7 @@ namespace Project.Gameplay
         private void HandleMovement()
         {
             Vector3 move = transform.right * _moveInput.x + transform.forward * _moveInput.y;
-            _controller.Move(move * _moveSpeed * Time.deltaTime);
+            _controller.Move(move * _currentSpeed * Time.deltaTime);
         }
 
         private void ApplyGravity()
