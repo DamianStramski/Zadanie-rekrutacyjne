@@ -10,6 +10,7 @@ namespace Project.Gameplay
         [SerializeField] private Light[] _lightSources;      // Tablica dla świateł
 
         private bool _isLit = false;
+        public bool IsLit => _isLit;
 
         private void Awake()
         {
