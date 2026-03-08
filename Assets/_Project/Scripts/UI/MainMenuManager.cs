@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 namespace Project.UI
 {
@@ -6,7 +7,7 @@ namespace Project.UI
     {
         [Header("UI Panels")]
         [SerializeField] private GameObject _menuPanel;
-
+        [SerializeField] private GameObject _introPanel;
 
         [Header("Player Object")]
         [SerializeField] private GameObject _playerObject; 
@@ -24,7 +25,7 @@ namespace Project.UI
 
         private void Update()
         {
-            // DOPÓKI gra nie wystartuje, wymuszamy widoczność myszy
+            // DOPÓKI gra nie wystartuje (również w trakcie intro), wymuszamy widoczność myszy
             if (!_isGameStarted)
             {
                 Cursor.lockState = CursorLockMode.None;
@@ -34,16 +35,37 @@ namespace Project.UI
 
         public void StartGame()
         {
-            Debug.Log("PRZYCISK START KLIKNIĘTY!"); // To musi się pojawić w konsoli
+            Debug.Log("PRZYCISK START KLIKNIĘTY! Odpalam sekwencję intro..."); 
             
-            _isGameStarted = true;
+            // Tylko chowamy menu i odpalamy korutynę. 
+            // Cała reszta "odblokowania" jest teraz w UnlockGameplay.
             _menuPanel.SetActive(false);
+            StartCoroutine(IntroSequence());
+        }
+
+        private IEnumerator IntroSequence()
+        {
+            // 1. Pokazujemy tekst wprowadzający
+            if (_introPanel != null) _introPanel.SetActive(true);
+
+            // 2. Czekamy 10 sekund czasu rzeczywistego
+            yield return new WaitForSecondsRealtime(10f);
+
+            // 3. Chowamy intro i faktycznie odpalamy grę
+            if (_introPanel != null) _introPanel.SetActive(false);
+            UnlockGameplay();
+        }
+
+        private void UnlockGameplay()
+        {
+            // Gra rusza
+            _isGameStarted = true; 
             Time.timeScale = 1f;
 
             if (_playerObject != null)
             {
                 var components = _playerObject.GetComponentsInChildren<MonoBehaviour>();
-                foreach (var comp in components)
+                foreach (var comp in components) 
                 {
                     if (comp != this) comp.enabled = true;
                 }
@@ -56,8 +78,8 @@ namespace Project.UI
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-
-
+            
+            Debug.Log("Gra faktycznie się zaczęła - gracz odblokowany!");
         }
 
         public void ExitGame()
