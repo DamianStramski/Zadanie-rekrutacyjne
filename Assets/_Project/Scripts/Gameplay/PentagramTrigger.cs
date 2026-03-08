@@ -67,6 +67,9 @@ namespace Project.Gameplay
         private void CompleteSacrifice()
         {
             _isSacrificeDone = true;
+            
+            RiddleManager.Instance.ClearPersistentRiddle();
+
             RiddleManager.Instance.DisplayRiddle("Śmierć przyjęła ofiarę. Droga wolna.", false);
 
             if (pentagramLight != null) 

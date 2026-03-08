@@ -27,7 +27,6 @@ namespace Project.UI
             _cornerGroup.alpha = 0;
         }
 
-        // Dodajemy parametr bool 'isRiddle'
         public void DisplayRiddle(string riddleText, bool isRiddle = false)
         {
             StopAllCoroutines();
@@ -37,29 +36,32 @@ namespace Project.UI
             StartCoroutine(RiddleRoutine(riddleText, isRiddle));
         }
 
+        public void ClearPersistentRiddle()
+        {
+            if (_cornerText != null)
+            {
+                _cornerText.text = "";
+                _cornerGroup.alpha = 0f; 
+                _cornerGroup.DOKill();
+            }
+        }
+
         private IEnumerator RiddleRoutine(string text, bool isRiddle)
-{
-    Debug.Log($"[RiddleManager] START KORUTYNY dla: {text}");
-    
-    // 1. Wymuszamy tekst
-    _centerText.text = text;
-    
-    // 2. CHAMSKIE WYMUSZENIE ALPHY NA 1 (Bez animacji!)
-    // Jeśli to nie zadziała, to znaczy że patrzysz na zły obiekt w Inspektorze
-    _centerGroup.alpha = 1f; 
-    Debug.Log("[RiddleManager] Alpha ustawiona ręcznie na 1.0! Sprawdź Inspektor!");
+        {
+            Debug.Log($"[RiddleManager] START KORUTYNY dla: {text}");
+            
+            _centerText.text = text;
+            _centerGroup.alpha = 1f; 
 
-    yield return new WaitForSeconds(4f);
+            yield return new WaitForSeconds(4f);
 
-    // 3. Znikanie
-    _centerGroup.alpha = 0f;
-    Debug.Log("[RiddleManager] Alpha ustawiona ręcznie na 0.0!");
+            _centerGroup.alpha = 0f;
 
-    if (isRiddle)
-    {
-        _cornerText.text = text;
-        _cornerGroup.alpha = 1f;
-    }
-}
+            if (isRiddle)
+            {
+                _cornerText.text = text;
+                _cornerGroup.alpha = 1f;
+            }
+        }
     }
 }

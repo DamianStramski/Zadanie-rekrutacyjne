@@ -7140,7 +7140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 64466964658794758, guid: ca36cb4d7411091498d4fce0cd736d0d, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7149,6 +7149,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 179324, guid: ca36cb4d7411091498d4fce0cd736d0d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2033571395}
+    - targetCorrespondingSourceObject: {fileID: 179324, guid: ca36cb4d7411091498d4fce0cd736d0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2033571401}
   m_SourcePrefab: {fileID: 100100000, guid: ca36cb4d7411091498d4fce0cd736d0d, type: 3}
 --- !u!1 &696032161
 GameObject:
@@ -8256,7 +8259,7 @@ GameObject:
   - component: {fileID: 798260378}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16620,7 +16623,7 @@ GameObject:
   - component: {fileID: 1726376066}
   - component: {fileID: 1726376065}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Pentagram Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19911,6 +19914,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 527cd21084173c34abb4bd41627c1b7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pentagramLight: {fileID: 1726376066}
+  _targetIntensity: 5
+  _fadeDuration: 1
+  _requiredPiles: 5
+--- !u!65 &2033571401
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033571389}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 0.6864428, z: 5}
+  m_Center: {x: -2.5, y: 1, z: 2.500001}
 --- !u!1001 &2037797536
 PrefabInstance:
   m_ObjectHideFlags: 0
