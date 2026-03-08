@@ -31,7 +31,7 @@ namespace Project.Gameplay
 
         private void UnlockChamber()
         {
-            // Znikamy przejścia dokładnie jak w Twoim FirstDoor
+            // Znikamy przejścia 
             if (_door1) _door1.SetActive(false);
             if (_wallBehind1) _wallBehind1.SetActive(false);
 
@@ -39,10 +39,14 @@ namespace Project.Gameplay
             if (_wallBehind2) _wallBehind2.SetActive(false);
 
             // Wyświetlamy Zagadkę nr 4
-            string riddle4 = "Dwie drogi przed Tobą, lecz jedna jest kłamstwem,\n" +
-                             "Jedna Cię wywiezie, druga będzie sędzią i państwem.\n" +
-                             "Wybierz piedestał, co światłem nie mami,\n" +
-                             "By nie zostać tu na wieki z duchami.";
+            string riddle4 = "Otwarły się dwa wrota\n" +
+                             "Lecz jest tylko jedno wyjście\n" +
+                             "Jedno jako wielka grota\n" +
+                             "Drugie jako zwykłe przyjście\n" +
+                             "Kieruj się tam gdzie będzie Ci podpowiadac twa cnota\n" +
+                             "Nie tam gdzie udałaby się podróżników chołota\n" +
+                             "Radości nie powinna sprawiać góra złota\n" +
+                             "Tylko miejsce w którym panuje prostota";
             
             RiddleManager.Instance.DisplayRiddle(riddle4, true);
             Debug.Log("[FinalChamber] Drogi odblokowane przez usunięcie ścian.");
