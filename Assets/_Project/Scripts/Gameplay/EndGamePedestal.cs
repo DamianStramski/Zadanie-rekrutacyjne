@@ -29,12 +29,22 @@ namespace Project.Gameplay
         private IEnumerator EndSequence(string msg)
         {
             RiddleManager.Instance.ClearPersistentRiddle();
-            RiddleManager.Instance.DisplayRiddle(msg, false);
 
-            yield return new WaitForSeconds(10f);
+            Color winColor = Color.green;
+            Color loseColor = new Color(0.6f, 0f, 1f); // Fioletowy 
 
-            // Restart gry
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // Wysyłamy tekst wraz z kolorem
+        if (_isVictoryPedestal)
+        {
+            RiddleManager.Instance.DisplayRiddle(msg, false, winColor);
+        }
+        else
+        {
+            RiddleManager.Instance.DisplayRiddle(msg, false, loseColor);
+        }
+
+        yield return new WaitForSeconds(5f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }
