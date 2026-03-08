@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Project.Gameplay
 {
-    public class FirstDoor : MonoBehaviour
+    public class FirstDoorTrigger : MonoBehaviour
     {
         [Header("Elementy do usunięcia")]
         [SerializeField] private GameObject _wallBehind; // Przeciągnij tutaj ścianę, która ma zniknąć razem z drzwiami
@@ -23,7 +23,7 @@ namespace Project.Gameplay
                 _wallBehind.SetActive(false);
             }
 
-            Debug.Log("[FirstDoor] Drzwi i ściana zniknęły.");
+            Debug.Log("[FirstDoorTrigger] Drzwi i ściana zniknęły.");
         }
     }
 }

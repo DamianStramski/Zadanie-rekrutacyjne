@@ -16,7 +16,7 @@ namespace Project.Gameplay
         [SerializeField] private int _requiredPiles = 5;
 
         private bool _isRiddleActive = false;
-        private bool _isSacrificeDone = false;
+        public bool _isSacrificeDone { get; private set; } = false;
 
         private void Awake()
         {

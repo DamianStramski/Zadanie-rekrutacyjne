@@ -10,7 +10,7 @@ namespace Project.Gameplay
         [Header("Puzzle Components")]
         [SerializeField] private Candlestick[] _clueCandles;
         [SerializeField] private SwordTurn _sword;
-        [SerializeField] private FirstDoor _door;
+        [SerializeField] private FirstDoorTrigger _door;
 
         private void Awake() => Instance = this;
 
