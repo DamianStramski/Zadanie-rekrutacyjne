@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Project.Core;
 
 namespace Project.UI
 {
@@ -83,6 +84,20 @@ namespace Project.UI
             StartCoroutine(TriggerFirstRiddle());
 
             if (TimerManager.Instance != null) TimerManager.Instance.StartTimer();
+            
+            if (AudioManager.Instance != null) 
+            {
+                AudioManager.Instance.PlayBackgroundMusic();
+            }
+           if (AudioManager.Instance != null) 
+    {
+        Debug.Log("KOD: Wydaję polecenie zagrania muzyki!"); // DODAJ TO
+        AudioManager.Instance.PlayBackgroundMusic();
+    }
+    else 
+    {
+        Debug.LogError("KOD: Nie widzę AudioManagera! Sprawdź czy jest na scenie.");
+    } 
         }
 
         private IEnumerator TriggerFirstRiddle()

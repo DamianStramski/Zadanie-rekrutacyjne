@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using Project.Core;
+using Project.Core; // Wymagane dla AudioManager
 
 namespace Project.Gameplay
 {
@@ -69,6 +69,12 @@ namespace Project.Gameplay
             _isAnimating = false;
             
             Debug.Log($"[SwordTurn] KONIEC ANIMACJI. Aktualny kąt Y: {_swordModel.localEulerAngles.y}");
+
+            // DODANY DŹWIĘK: Wywoływany tylko przy 11. przekręceniu
+            if (_clickCount == 11 && AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayRiddleSolved();
+            }
 
             if (PuzzleManager.Instance != null)
             {

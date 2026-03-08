@@ -72,6 +72,12 @@ namespace Project.Gameplay
 
             RiddleManager.Instance.DisplayRiddle("Śmierć przyjęła ofiarę. Droga wolna.", false);
 
+            // DODANY DŹWIĘK PO ROZWIĄZANIU ZAGADKI
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayRiddleSolved();
+            }
+
             if (pentagramLight != null) 
             {
                 StartCoroutine(FadeLightOut());

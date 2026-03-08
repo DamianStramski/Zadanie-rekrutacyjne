@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Project.Core;
 using System.Collections;
 
 namespace Project.Gameplay
@@ -24,6 +25,8 @@ namespace Project.Gameplay
         private IEnumerator FallGameOverSequence()
         {
             Debug.Log("[KillZone] Gracz wypadł poza mapę!");
+            
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayGameOver();
 
             // 1. Pokazujemy panel przegranej
             if (_gameOverPanel != null) _gameOverPanel.SetActive(true);
@@ -31,11 +34,12 @@ namespace Project.Gameplay
             // 2. Zatrzymujemy czas
             Time.timeScale = 0f;
 
-            // 3. Czekamy 5 sekund czasu rzeczywistego (żeby gracz przeczytał napis)
-            yield return new WaitForSecondsRealtime(5f);
+            // 3. Czekamy 20 sekund czasu rzeczywistego 
+            yield return new WaitForSecondsRealtime(20f);
 
             // 4. Resetujemy grę
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
         }
     }
 }
