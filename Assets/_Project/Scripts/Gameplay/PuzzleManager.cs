@@ -40,10 +40,12 @@ namespace Project.Gameplay
         }
 
         private void Solve()
-        {
-            _sword.Lock();
-            _door.Open();
-            RiddleManager.Instance.DisplayRiddle("Miecz wskazał drogę... Tajemnica pentagramu czeka.");
-        }
-    }
+{
+    Debug.Log("[PuzzleManager] ZAGADKA ROZWIĄZANA! Wywołuję Solve()");
+    if (_sword != null) _sword.Lock();
+    if (_door != null) _door.Open();
+    
+    RiddleManager.Instance.DisplayRiddle("Miecz wskazał drogę... \nKrwawa tajemnica pentagramu czeka.", false);
+}
+}
 }

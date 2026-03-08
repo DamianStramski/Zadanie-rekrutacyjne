@@ -1,7 +1,6 @@
 using UnityEngine;
-using DG.Tweening;
+using System.Collections;
 using Project.Core;
-using Project.UI;
 
 namespace Project.Gameplay
 {
@@ -9,35 +8,83 @@ namespace Project.Gameplay
     {
         [Header("Settings")]
         [SerializeField] private Transform _swordModel;
-        [SerializeField] private float _rotationDuration = 0.4f;
+        [SerializeField] private float _rotationAngle = -53f;
+        [SerializeField] private float _smoothTime = 0.3f;
 
-        private bool _isLocked = false;
         private int _clickCount = 0;
+        private bool _isLocked = false;
+        private bool _isAnimating = false;
+
+        private void Awake()
+        {
+            if (_swordModel == null) 
+            {
+                _swordModel = transform;
+                Debug.Log($"[SwordTurn] Automatyczne przypisanie modelu na: {gameObject.name}");
+            }
+        }
 
         public void Interact()
         {
-            if (_isLocked) return;
+            // Log 1: Próba wejścia w interakcję
+            Debug.Log($"[SwordTurn] KLIKNIĘCIE! Stan -> Locked: {_isLocked}, Animating: {_isAnimating}");
 
-            // Blokada: Miecz ruszy się tylko, gdy wszystkie 11 świec płonie
-            if (!PuzzleManager.Instance.AreCandlesReady())
+            if (_isLocked) 
             {
-                RiddleManager.Instance.DisplayRiddle("Miecz ani drgnie... Wszystkie 11 płomieni musi rozproszyć mrok.");
+                Debug.LogWarning("[SwordTurn] Interakcja odrzucona: Miecz jest ZABLOKOWANY (Lock).");
                 return;
             }
 
-            _clickCount++;
+            if (_isAnimating) 
+            {
+                Debug.LogWarning("[SwordTurn] Interakcja odrzucona: Animacja wciąż trwa.");
+                return;
+            }
 
-            // Obrót w lewo o 53 stopnie (ujemna wartość w osi Y oznacza obrót w lewo)
-            // Używamy LocalAxisAdd, aby obracać "o" 53 stopnie od obecnej pozycji
-            _swordModel.DOLocalRotate(new Vector3(0, -53f, 0), _rotationDuration, RotateMode.LocalAxisAdd)
-                       .SetEase(Ease.OutQuad)
-                       .OnComplete(() => {
-                           PuzzleManager.Instance.CheckPuzzle(_clickCount);
-                       });
-
-            Debug.Log($"[SwordTurn] Kliknięcie nr: {_clickCount}. Obrót o 53 stopnie w lewo.");
+            StartCoroutine(RotateSmoothly());
         }
 
-        public void Lock() => _isLocked = true;
+        private IEnumerator RotateSmoothly()
+        {
+            _isAnimating = true;
+            _clickCount++;
+
+            // Log 2: Przygotowanie rotacji
+            Quaternion startRotation = _swordModel.localRotation;
+            Quaternion endRotation = startRotation * Quaternion.Euler(0, _rotationAngle, 0);
+            
+            Debug.Log($"[SwordTurn] START ANIMACJI nr {_clickCount}.");
+            Debug.Log($"[SwordTurn] Kąty Euler (Start): {startRotation.eulerAngles} -> (Cel): {endRotation.eulerAngles}");
+
+            float elapsed = 0;
+            while (elapsed < _smoothTime)
+            {
+                _swordModel.localRotation = Quaternion.Slerp(startRotation, endRotation, elapsed / _smoothTime);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            // Log 3: Zakończenie
+            _swordModel.localRotation = endRotation;
+            _isAnimating = false;
+            
+            Debug.Log($"[SwordTurn] KONIEC ANIMACJI. Aktualny kąt Y: {_swordModel.localEulerAngles.y}");
+
+            if (PuzzleManager.Instance != null)
+            {
+                Debug.Log($"[SwordTurn] Sprawdzanie zagadki w PuzzleManager (Kliknięcia: {_clickCount})");
+                PuzzleManager.Instance.CheckPuzzle(_clickCount);
+            }
+            else
+            {
+                Debug.LogError("[SwordTurn] BŁĄD: Brak PuzzleManager.Instance na scenie!");
+            }
+        }
+
+        public void Lock() 
+        {
+            _isLocked = true;
+            Debug.Log("[SwordTurn] Miecz został zablokowany na stałe.");
+        }
     }
 }
