@@ -8,7 +8,13 @@ namespace Project.Gameplay
 {
     public class EndGamePedestal : MonoBehaviour, IInteractable
     {
+        [Header("Typ Pedestału")]
         [SerializeField] private bool _isVictoryPedestal = false;
+
+        [Header("Referencje UI (z Canvasu)")]
+        [SerializeField] private GameObject _victoryPanel; // Przeciągnij tutaj panel z gratulacjami
+        [SerializeField] private GameObject _defeatPanel;  // Przeciągnij tutaj panel Game Over
+
         private bool _isActivated = false;
 
         public void Interact()
@@ -18,33 +24,34 @@ namespace Project.Gameplay
 
             if (_isVictoryPedestal)
             {
-                StartCoroutine(EndSequence("Sukces: Gratulacje! Udało Ci się wydostać z sideł śmierci. Jesteś jednym z niewielu śmiałków którym się to udało! Więc teraz udaj się w dalszą wędrówkę i ciesz się życiem, które jeszcze masz! Ha!"));
+                // Odpalamy dźwięk zwycięstwa
+
+                StartCoroutine(EndSequence(_victoryPanel));
             }
             else
             {
-                StartCoroutine(EndSequence("Porażka: Game over! Śmierc dopadła Twoją duszę. Już teraz pozostaniesz w jej sidłach NA ZAWSZE!"));
+                // Odpalamy dźwięk porażki
+
+                StartCoroutine(EndSequence(_defeatPanel));
             }
         }
 
-        private IEnumerator EndSequence(string msg)
+        private IEnumerator EndSequence(GameObject panelToShow)
         {
-            RiddleManager.Instance.ClearPersistentRiddle();
+            // 1. Czyścimy napisy zagadek, żeby nie zasłaniały finału
+            if (RiddleManager.Instance != null) RiddleManager.Instance.ClearPersistentRiddle();
 
-            Color winColor = Color.green;
-            Color loseColor = new Color(0.6f, 0f, 1f); // Fioletowy 
+            // 2. Pokazujemy gotowy panel z Canvasu
+            if (panelToShow != null) panelToShow.SetActive(true);
 
-        // Wysyłamy tekst wraz z kolorem
-        if (_isVictoryPedestal)
-        {
-            RiddleManager.Instance.DisplayRiddle(msg, false, winColor);
-        }
-        else
-        {
-            RiddleManager.Instance.DisplayRiddle(msg, false, loseColor);
-        }
+            // 3. Zatrzymujemy czas gry, żeby nic w tle się nie działo
+            Time.timeScale = 0f;
 
-        yield return new WaitForSeconds(5f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            // 4. Czekamy 10 sekund czasu rzeczywistego
+            yield return new WaitForSecondsRealtime(10f);
+
+            // 5. Powrót do menu głównego (reload sceny)
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }

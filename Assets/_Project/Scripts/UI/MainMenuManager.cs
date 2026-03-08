@@ -81,6 +81,8 @@ namespace Project.UI
             
             Debug.Log("Gra faktycznie się zaczęła - gracz odblokowany!");
             StartCoroutine(TriggerFirstRiddle());
+
+            if (TimerManager.Instance != null) TimerManager.Instance.StartTimer();
         }
 
         private IEnumerator TriggerFirstRiddle()
