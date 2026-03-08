@@ -27,12 +27,14 @@ namespace Project.UI
             _cornerGroup.alpha = 0;
         }
 
-        public void DisplayRiddle(string riddleText, bool isRiddle = false)
+        public void DisplayRiddle(string riddleText, bool isRiddle = false, Color? textColor = null)
         {
             StopAllCoroutines();
             _centerGroup.DOKill();
             _cornerGroup.DOKill();
             
+            _centerText.color = textColor ?? Color.red; 
+
             StartCoroutine(RiddleRoutine(riddleText, isRiddle));
         }
 
@@ -48,8 +50,6 @@ namespace Project.UI
 
         private IEnumerator RiddleRoutine(string text, bool isRiddle)
         {
-            Debug.Log($"[RiddleManager] START KORUTYNY dla: {text}");
-            
             _centerText.text = text;
             _centerGroup.alpha = 1f; 
 
