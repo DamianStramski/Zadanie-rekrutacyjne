@@ -80,7 +80,22 @@ namespace Project.UI
             Cursor.visible = false;
             
             Debug.Log("Gra faktycznie się zaczęła - gracz odblokowany!");
+            StartCoroutine(TriggerFirstRiddle());
         }
+
+        private IEnumerator TriggerFirstRiddle()
+{
+    yield return new WaitForSeconds(2f); // Chwila oddechu dla gracza
+    
+    if (RiddleManager.Instance != null)
+    {
+        // Używamy isRiddle = true, żeby tekst został w rogu (CornerText)
+        RiddleManager.Instance.DisplayRiddle(
+            "Wypełnij tą komnatę światłością\nAby nie plugawiła swą ciemnością!", 
+            true
+        );
+    }
+}
 
         public void ExitGame()
         {
